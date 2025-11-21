@@ -1,0 +1,68 @@
+﻿@model ContractMonthlyClaimSystem.Models.ViewModels.ClaimSubmissionViewModel
+
+@{
+    ViewData["Title"] = "Submit Monthly Claim";
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <h2>Submit Monthly Claim</h2>
+
+        @if (ViewBag.SuccessMessage != null)
+        {
+            <div class="alert alert-success">
+                @ViewBag.SuccessMessage
+            </div>
+        }
+
+        <form method="post">
+            <div class="form-group mb-3">
+                <label asp-for="ClaimMonth" class="form-label">Claim Month</label>
+                <input asp-for="ClaimMonth" class="form-control" type="month" />
+                <span asp-validation-for="ClaimMonth" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="HoursWorked" class="form-label">Hours Worked</label>
+                <input asp-for="HoursWorked" class="form-control" id="HoursWorked" />
+                <span asp-validation-for="HoursWorked" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="HourlyRate" class="form-label">Hourly Rate (R)</label>
+                <input asp-for="HourlyRate" class="form-control" id="HourlyRate" />
+                <span asp-validation-for="HourlyRate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label">Total Amount</label>
+                <input type="text" class="form-control" id="TotalAmountDisplay" readonly value="R 0.00" style="background-color: #f8f9fa; font-weight: bold;" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Claim</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Auto-calculate when hours or rate changes
+            $('#HoursWorked, #HourlyRate').on('input', function () {
+                calculateTotal();
+            });
+
+            function calculateTotal() {
+                var hours = parseFloat($('#HoursWorked').val()) || 0;
+                var rate = parseFloat($('#HourlyRate').val()) || 0;
+                var total = hours * rate;
+                
+                // Display the total nicely
+                $('#TotalAmountDisplay').val('R ' + total.toFixed(2));
+            }
+
+            // Calculate on page load if values exist
+            calculateTotal();
+        });
+    </script>
+}

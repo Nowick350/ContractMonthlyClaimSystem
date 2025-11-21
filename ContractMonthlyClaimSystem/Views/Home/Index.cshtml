@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Contract Monthly Claim System";
+}
+
+<div class="automation-header text-center">
+    <h1 class="display-4">Contract Monthly Claim System</h1>
+    <p class="lead">Automated claim processing for educational institutions</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-12">
+        <h2 class="text-center mb-4">System Overview</h2>
+        
+        <!-- Statistics Cards -->
+        <div class="row mb-5">
+            <div class="col-md-2">
+                <div class="card text-white bg-primary">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Lecturers</h5>
+                        <h2 class="card-text">@ViewBag.TotalLecturers</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white bg-info">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Total Claims</h5>
+                        <h2 class="card-text">@ViewBag.TotalClaims</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white bg-success">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Approved</h5>
+                        <h2 class="card-text">@ViewBag.ApprovedClaims</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white bg-warning">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Pending</h5>
+                        <h2 class="card-text">@ViewBag.PendingClaims</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-dark">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Total Processed</h5>
+                        <h2 class="card-text">R @ViewBag.TotalAmount.ToString("0.00")</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Role Cards -->
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">👨‍🏫 Lecturer</h5>
+                        <p class="card-text">Submit monthly claims with auto-calculation and real-time validation.</p>
+                        <ul class="text-start">
+                            <li>Auto-calculation of totals</li>
+                            <li>Real-time validation</li>
+                            <li>Claim history tracking</li>
+                        </ul>
+                        <a href="/Lecturer/SubmitClaim" class="btn btn-primary">Submit Claim</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">👨‍💼 Coordinator</h5>
+                        <p class="card-text">Automated claim approval with smart validation and bulk processing.</p>
+                        <ul class="text-start">
+                            <li>Auto-approval for standard claims</li>
+                            <li>Bulk approval functionality</li>
+                            <li>Manager escalation</li>
+                        </ul>
+                        <a href="/Coordinator/Dashboard" class="btn btn-success">Review Claims</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">🏢 HR Department</h5>
+                        <p class="card-text">Automated reporting and payment processing with comprehensive analytics.</p>
+                        <ul class="text-start">
+                            <li>Monthly report generation</li>
+                            <li>Payment processing</li>
+                            <li>Financial analytics</li>
+                        </ul>
+                        <a href="/HR/Dashboard" class="btn btn-info">HR Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Automation Features -->
+        <div class="row mt-5">
+            <div class="col-md-12">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h4 class="card-title text-center">🤖 Automation Features</h4>
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <h5>⚡ Auto-Calculation</h5>
+                                <p>Real-time total amount calculation</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h5>✅ Auto-Validation</h5>
+                                <p>Smart claim validation rules</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h5>🚀 Auto-Approval</h5>
+                                <p>Automatic approval for standard claims</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h5>📊 Auto-Reporting</h5>
+                                <p>Automated monthly reports</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

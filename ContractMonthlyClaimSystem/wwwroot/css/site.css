@@ -1,0 +1,117 @@
+/* Custom styles for Contract Monthly Claim System */
+
+/* Brand colors */
+.bg-primary {
+    background-color: #2c3e50 !important;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border-color: #3498db;
+}
+
+.btn-success {
+    background-color: #27ae60;
+    border-color: #27ae60;
+}
+
+/* Card hover effects */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+/* Table improvements */
+.table-hover tbody tr:hover {
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+/* Badge improvements */
+.badge {
+    font-size: 0.75em;
+}
+
+    /* Automation badge */
+    .badge.bg-info {
+        background-color: #17a2b8 !important;
+    }
+
+/* Dashboard cards */
+.card-body h2 {
+    margin-bottom: 0.5rem;
+}
+
+/* Form enhancements */
+.form-control:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+/* Navigation active state */
+.navbar-nav .nav-link.active {
+    font-weight: bold;
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+
+/* Status badges */
+.badge.bg-warning {
+    background-color: #f39c12 !important;
+}
+
+.badge.bg-success {
+    background-color: #27ae60 !important;
+}
+
+.badge.bg-danger {
+    background-color: #e74c3c !important;
+}
+
+.badge.bg-info {
+    background-color: #3498db !important;
+}
+
+/* Print styles for reports */
+@media print {
+    .navbar, .btn, .no-print {
+        display: none !important;
+    }
+
+    .card {
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+}
+
+/* Animation for auto-approval messages */
+.alert-info {
+    border-left: 4px solid #3498db;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .btn-group .btn {
+        margin-bottom: 0.25rem;
+    }
+
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+}
+
+/* Custom header for automation features */
+.automation-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
